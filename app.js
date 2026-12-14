@@ -34,15 +34,28 @@
     document.querySelectorAll("section[id]").forEach((s) => obs.observe(s));
   }
   function bindCopy() {
-    const btn = document.getElementById("copyBib");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const txt = document.getElementById("bibContent").textContent;
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.textContent; btn.textContent = "Copied ✓";
-        setTimeout(() => (btn.textContent = old), 1600);
+    const bib = document.getElementById("bibContent");
+    if (!bib) return;
+    for (const button of document.querySelectorAll("#copyBib")) {
+      const label = button.textContent;
+      let timer;
+      button.addEventListener("click", async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(bib.textContent.trim());
+          button.textContent = "Copied";
+        } catch {
+          bib.scrollIntoView({ block: "center" });
+          const range = document.createRange();
+          range.selectNodeContents(bib);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = "Select and copy";
+        }
+        timer = setTimeout(() => { button.textContent = label; }, 1800);
       });
-    });
+    }
   }
 
   /* -------- scroll progress -------- */

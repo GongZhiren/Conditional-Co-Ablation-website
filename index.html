@@ -3,8 +3,30 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Conditional Co-Ablation (CoAx) — Conditional Circuit Completion for Self-Repairing Transformers</title>
+<title>Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits</title>
 <meta name="description" content="Self-repair makes a circuit incomplete under the very ablation used to test it. CoAx ranks components by how much their ablation effect grows once a primary set is removed — recovering the dormant backup branch and completing the circuit."/>
+  <link rel="canonical" href="https://gongzhiren.github.io/Conditional-Co-Ablation-website/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits">
+  <meta property="og:description" content="Self-repair makes a circuit incomplete under the very ablation used to test it. CoAx ranks components by how much their ablation effect grows once a primary set is removed — recovering the dormant backup branch and completing the circuit.">
+  <meta property="og:url" content="https://gongzhiren.github.io/Conditional-Co-Ablation-website/">
+  <meta property="og:image" content="https://gongzhiren.github.io/Conditional-Co-Ablation-website/assets/fig_teaser.png">
+  <meta property="og:image:alt" content="Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits">
+  <meta name="citation_author" content="Zhiren Gong">
+  <meta name="citation_author" content="He Lu">
+  <meta name="citation_author" content="Tiantong Wang">
+  <meta name="citation_author" content="Yichi Zhang">
+  <meta name="citation_author" content="Yixin Wang">
+  <meta name="citation_author" content="Zihao Zeng">
+  <meta name="citation_author" content="Ming Xiao">
+  <meta name="citation_author" content="Chau Yuen">
+  <meta name="citation_author" content="Wei Yang Bryan Lim">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2607.01940">
+  <meta name="citation_arxiv_id" content="2607.01940">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2607.01940">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz@0,6..72;1,6..72&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -229,7 +251,7 @@
   </div>
   <div class="wrap reveal">
     <h3 class="subact">Why conditioning is the right instrument &mdash; two results</h3>
-    <div class="cards3" style="grid-template-columns:1fr 1fr">
+    <div class="cards3 two">
       <div class="card"><h4>Proposition 1 &middot; the blind spot is real</h4><p>A perfectly dormant backup can
         be <b>indistinguishable</b> from an irrelevant component for <em>every</em> intact-state score
         &mdash; anything computed from a candidate's activations, output derivatives, or single-ablation
@@ -381,36 +403,40 @@
     <div class="split top">
       <div class="split-text">
         <h4>Circuit completion</h4>
-        <table class="rtable">
-          <thead><tr><th>circuit</th><th>incompleteness <span class="mono">D(C)</span> &darr;</th></tr></thead>
-          <tbody>
-            <tr><td>primary circuit (backup branch removed)</td><td>0.474&nbsp;&plusmn;&nbsp;0.030</td></tr>
-            <tr><td>documented circuit</td><td>0.300&nbsp;&plusmn;&nbsp;0.027</td></tr>
-            <tr><td>+ conditional energy top-8</td><td><b>0.181&nbsp;&plusmn;&nbsp;0.027</b></td></tr>
-            <tr class="win"><td>+ CoAx top-8</td><td>0.236&nbsp;&plusmn;&nbsp;0.037</td></tr>
-            <tr><td>+ normalized CoAx variant top-8</td><td>0.258&nbsp;&plusmn;&nbsp;0.035</td></tr>
-            <tr><td>+ random top-8</td><td>0.499&nbsp;&plusmn;&nbsp;0.073</td></tr>
-          </tbody>
-        </table>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Circuit completion">
+          <table class="rtable">
+            <thead><tr><th>circuit</th><th>incompleteness <span class="mono">D(C)</span> &darr;</th></tr></thead>
+            <tbody>
+              <tr><td>primary circuit (backup branch removed)</td><td>0.474&nbsp;&plusmn;&nbsp;0.030</td></tr>
+              <tr><td>documented circuit</td><td>0.300&nbsp;&plusmn;&nbsp;0.027</td></tr>
+              <tr><td>+ conditional energy top-8</td><td><b>0.181&nbsp;&plusmn;&nbsp;0.027</b></td></tr>
+              <tr class="win"><td>+ CoAx top-8</td><td>0.236&nbsp;&plusmn;&nbsp;0.037</td></tr>
+              <tr><td>+ normalized CoAx variant top-8</td><td>0.258&nbsp;&plusmn;&nbsp;0.035</td></tr>
+              <tr><td>+ random top-8</td><td>0.499&nbsp;&plusmn;&nbsp;0.073</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p>Adding the label-free CoAx set reduces incompleteness from <b>0.47 to 0.24</b>. Conditional
           energy gives a smaller scalar gap but a much worse backup-role knockout, separating response
           magnitude from branch identity.</p>
       </div>
       <div class="split-text">
         <h4>Backup-role knockout</h4>
-        <table class="rtable">
-          <thead><tr><th>top-up</th><th>margin dist. &darr;</th><th>output KL &darr;</th><th>unrel. KL &darr;</th></tr></thead>
-          <tbody>
-            <tr><td>documented backups</td><td>0.00</td><td>0.00</td><td>0.09</td></tr>
-            <tr class="win"><td>+ CoAx</td><td><b>0.99</b></td><td>0.17</td><td>0.14</td></tr>
-            <tr><td>+ normalized CoAx variant</td><td><b>0.99</b></td><td><b>0.07</b></td><td><b>0.09</b></td></tr>
-            <tr><td>+ conditional energy</td><td>1.71</td><td>0.46</td><td>0.47</td></tr>
-            <tr><td>+ co-activation</td><td>1.79</td><td>0.47</td><td>0.15</td></tr>
-            <tr><td>+ CoAx next-8</td><td>2.03</td><td>1.38</td><td>0.86</td></tr>
-            <tr><td>+ AtP* GradDrop</td><td>2.70</td><td>1.02</td><td>0.47</td></tr>
-            <tr><td>+ random</td><td>1.24</td><td>0.47</td><td>0.24</td></tr>
-          </tbody>
-        </table>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Backup-role knockout">
+          <table class="rtable">
+            <thead><tr><th>top-up</th><th>margin dist. &darr;</th><th>output KL &darr;</th><th>unrel. KL &darr;</th></tr></thead>
+            <tbody>
+              <tr><td>documented backups</td><td>0.00</td><td>0.00</td><td>0.09</td></tr>
+              <tr class="win"><td>+ CoAx</td><td><b>0.99</b></td><td>0.17</td><td>0.14</td></tr>
+              <tr><td>+ normalized CoAx variant</td><td><b>0.99</b></td><td><b>0.07</b></td><td><b>0.09</b></td></tr>
+              <tr><td>+ conditional energy</td><td>1.71</td><td>0.46</td><td>0.47</td></tr>
+              <tr><td>+ co-activation</td><td>1.79</td><td>0.47</td><td>0.15</td></tr>
+              <tr><td>+ CoAx next-8</td><td>2.03</td><td>1.38</td><td>0.86</td></tr>
+              <tr><td>+ AtP* GradDrop</td><td>2.70</td><td>1.02</td><td>0.47</td></tr>
+              <tr><td>+ random</td><td>1.24</td><td>0.47</td><td>0.24</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p>Reversing the intervention: removing the selected set should reproduce the <em>documented</em>
           backup effect. A large drop alone would not identify the branch &mdash; disrupting unrelated
           computation also hurts IOI &mdash; so we track collateral KL on unrelated text as well.</p>
@@ -495,16 +521,13 @@
     </div>
     <div id="bibtex" class="bibtex">
       <div class="bib-head"><span>BibTeX</span><button id="copyBib">Copy</button></div>
-      <pre id="bibContent">@misc{gong2026coax,
+      <pre id="bibContent">@misc{gong2026conditional,
   title         = {Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits},
-  author        = {Gong, Zhiren and Lu, He and Wang, Tiantong and Zhang, Yichi and Wang, Yixin
-                   and Zeng, Zihao and Xiao, Ming and Yuen, Chau and Lim, Wei Yang Bryan},
+  author        = {Gong, Zhiren and Lu, He and Wang, Tiantong and Zhang, Yichi and Wang, Yixin and Zeng, Zihao and Xiao, Ming and Yuen, Chau and Lim, Wei Yang Bryan},
   year          = {2026},
   eprint        = {2607.01940},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  note          = {Project page:
-                   https://gongzhiren.github.io/Conditional-Co-Ablation-website}
+  primaryClass  = {cs.LG}
 }</pre>
     </div>
   </div>

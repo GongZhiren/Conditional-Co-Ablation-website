@@ -1,22 +1,19 @@
-# CoAx — project page
+# Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits
 
-Source for the project page of **Conditional Co-Ablation: Recovering Self-Repair Backups in
-Transformer Circuits**.
+[Project page](https://gongzhiren.github.io/Conditional-Co-Ablation-website/) · [Paper](https://arxiv.org/abs/2607.01940) · [Code](https://github.com/GongZhiren/Conditional-Co-Ablation) · [Tutorial](https://gongzhiren.github.io/Conditional-Co-Ablation-website/tutorial.html)
 
-Live site: **https://gongzhiren.github.io/Conditional-Co-Ablation-website**
-
-A static, dependency-free page (HTML + CSS + vanilla JS). Every figure and number comes from the
-paper; the [reference implementation](https://github.com/GongZhiren/Conditional-Co-Ablation)
-reproduces them.
+CoAx identifies backup components that compensate for a missing primary circuit. The site uses static HTML, CSS and JavaScript, with KaTeX loaded from a CDN for equations.
 
 ## Local preview
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000   # then open http://127.0.0.1:8000
 ```
 
-## Deploy (GitHub Pages)
-Push to a repo named `CoAx`, then enable **Settings → Pages → Deploy from branch → main / root**.
-The `.nojekyll` file ensures the assets are served as-is.
+## Deployment
+
+The [Pages workflow](.github/workflows/pages.yml) publishes updates from `main`.
+
+## Layout
 
 ```
 index.html    structure + content (KaTeX for equations, via CDN)
